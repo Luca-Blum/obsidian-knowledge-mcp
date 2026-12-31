@@ -24,13 +24,14 @@ public enum NoteKind {
         return label;
     }
 
-    /** The kind whose {@link #label()} is {@code label}. */
+    /** The kind whose {@link #label()} is {@code label}, in upper or lower case. */
     public static NoteKind ofLabel(String label) {
         for (NoteKind kind : values()) {
-            if (kind.label.equals(label)) {
+            if (kind.label.equalsIgnoreCase(label)) {
                 return kind;
             }
         }
-        throw new IllegalArgumentException("Unknown Note Kind: " + label);
+        throw new IllegalArgumentException("Unknown Note Kind: %s (expected %s or %s)"
+                .formatted(label, SOURCE.label, OWN.label));
     }
 }

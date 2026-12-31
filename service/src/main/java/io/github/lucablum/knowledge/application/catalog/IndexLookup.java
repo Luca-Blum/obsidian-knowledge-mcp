@@ -1,7 +1,8 @@
 package io.github.lucablum.knowledge.application.catalog;
 
-import io.github.lucablum.knowledge.domain.catalog.SourceNoteListing;
+import io.github.lucablum.knowledge.domain.catalog.NoteListing;
 import io.github.lucablum.knowledge.domain.catalog.TopicCount;
+import io.github.lucablum.knowledge.domain.note.NoteKind;
 import io.github.lucablum.knowledge.domain.note.Topic;
 import java.util.List;
 import org.jmolecules.architecture.hexagonal.Application;
@@ -22,7 +23,12 @@ public class IndexLookup implements BrowseCollection {
     }
 
     @Override
-    public List<SourceNoteListing> sourceNotes(Topic topic) {
-        return catalog.sourceNotes(topic);
+    public List<NoteListing> notes(Topic topic) {
+        return catalog.notes(topic);
+    }
+
+    @Override
+    public List<NoteListing> notes(Topic topic, NoteKind kind) {
+        return catalog.notes(topic, kind);
     }
 }

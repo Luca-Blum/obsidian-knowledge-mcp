@@ -201,8 +201,8 @@ The Collection is pure configuration (name, Vault path, DB schema, MCP port, too
 | `search` | `query`, `keywords?`, `topic?`, `k` | Search Hits: Chunk content with Note path, heading path, Note Kind (`source`/`own`) and score. At most N hits per Note (configurable, e.g. 2), stating how many more Chunks of the Note would have matched. `keywords` drives the full-text search, and `query` is used when they are missing. Empty when no vector hit reaches the Minimum Similarity and the full-text search finds nothing |
 | `read_note` | `path`, `heading?` | The Note from the index, frontmatter included; long Notes as an outline plus the beginning. `heading` is a heading path as in the Search Hit; an ambiguous path returns all matching sections |
 | `related` | `path` | Separate categories: Links to Notes, Backlinks, Links to files, Unresolved and Ambiguous Links; heading anchors are kept |
-| `list_sources` | `topic` | All Source Notes of a Topic with Title and date (`published`, else `imported`) |
-| `list_topics` | – | Topics of this Collection with their number of Notes |
+| `list_notes` | `topic`, `kind?` | Every Note of a Topic, subfolders included, with Note path, Title and Note Kind; Source Notes also with date (`published`, else `imported`) and author where known. `kind` (`source`/`own`) restricts the list to one Note Kind |
+| `list_topics` | – | Topics of this Collection with their number of Notes; Notes in the Vault root have no Topic and are not counted |
 
 `path` is a key in the index (Vault-relative, NFC-normalized, matched exactly), not a file path. The query side has no file system access, path traversal is ruled out by construction, and search and reading see the same state. Links are stored as the text that was written and resolved only at query time, the way Obsidian does it ([ADR 0001](adr/0001-links-resolved-at-query-time.md)).
 

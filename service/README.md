@@ -1,7 +1,7 @@
 # Knowledge service
 
 One instance serves one Collection. It indexes the Collection's Vault into its own Postgres schema and offers
-`search`, `read_note`, `related`, `list_topics` and `list_sources` over MCP (Streamable HTTP, `/mcp`). See [`docs/architecture.md`](../docs/architecture.md).
+`search`, `read_note`, `related`, `list_topics` and `list_notes` over MCP (Streamable HTTP, `/mcp`). See [`docs/architecture.md`](../docs/architecture.md).
 
 Requires Java 25+ and Docker (Dev Services start Postgres with pgvector).
 

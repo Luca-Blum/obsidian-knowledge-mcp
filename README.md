@@ -103,7 +103,7 @@ flowchart LR
 | `search` | Search Hits: the matching Chunks with Note path, heading path and Note Kind |
 | `read_note` | A whole Note, or one section by its heading path |
 | `related` | Links, Backlinks, and Links that resolve to nothing or to several Notes |
-| `list_topics`, `list_sources` | What a Collection holds |
+| `list_topics`, `list_notes` | What a Collection holds: its Topics, and every Note of a Topic |
 
 The full design, with its trade-offs, is in [`docs/architecture.md`](docs/architecture.md).
 

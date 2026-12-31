@@ -11,6 +11,8 @@ import io.github.lucablum.knowledge.application.link.IndexedLinks;
 import io.github.lucablum.knowledge.application.reading.NoteTexts;
 import io.github.lucablum.knowledge.application.search.ChunkFullText;
 import io.github.lucablum.knowledge.application.search.ChunkVectors;
+import io.github.lucablum.knowledge.domain.catalog.NoteListing;
+import io.github.lucablum.knowledge.domain.catalog.OwnNoteListing;
 import io.github.lucablum.knowledge.domain.catalog.SourceNoteListing;
 import io.github.lucablum.knowledge.domain.catalog.TopicCount;
 import io.github.lucablum.knowledge.domain.chunk.Chunk;
@@ -162,8 +164,22 @@ public class PostgresIndex
     }
 
     @Override
-    public List<SourceNoteListing> sourceNotes(Topic topic) {
-        return query(sql.sourceNotes(), select -> select.setString(1, topic.name()), PostgresIndex::toSourceNoteListing);
+    public List<NoteListing> notes(Topic topic) {
+        return notesOfKind(topic, null);
+    }
+
+    @Override
+    public List<NoteListing> notes(Topic topic, NoteKind kind) {
+        return notesOfKind(topic, kind.label());
+    }
+
+    /** A {@code null} kind label lists the Notes of both kinds. */
+    private List<NoteListing> notesOfKind(Topic topic, String kindLabel) {
+        return query(sql.notes(), select -> {
+            select.setString(1, topic.name());
+            select.setString(2, kindLabel);
+            select.setString(3, kindLabel);
+        }, PostgresIndex::toNoteListing);
     }
 
     @Override
@@ -313,6 +329,13 @@ public class PostgresIndex
         return new IndexFingerprint(row.getString("embedding_model"), row.getInt("dimension"), new ChunkingRules(
                 row.getInt("heading_level"), row.getInt("minimum_characters"), row.getInt("maximum_characters"),
                 row.getInt("overlap_characters")));
+    }
+
+    private static NoteListing toNoteListing(ResultSet row) throws SQLException {
+        return switch (NoteKind.ofLabel(row.getString("kind"))) {
+            case SOURCE -> toSourceNoteListing(row);
+            case OWN -> new OwnNoteListing(row.getString("path"), row.getString("title"));
+        };
     }
 
     private static SourceNoteListing toSourceNoteListing(ResultSet row) throws SQLException {

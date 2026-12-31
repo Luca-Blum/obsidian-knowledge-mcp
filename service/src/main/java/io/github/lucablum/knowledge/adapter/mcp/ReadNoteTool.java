@@ -42,7 +42,7 @@ public class ReadNoteTool {
                     + "Notes can be read.")
     ToolResponse readNote(
             @ToolArg(description = "The Note's path relative to the Vault root, exactly as a Search Hit's notePath "
-                    + "or list_sources shows it.") String path,
+                    + "or list_notes shows it.") String path,
             @ToolArg(description = "Optional. The heading path of the section to read, outermost heading first, "
                     + "such as [\"Training\", \"Intervals\"]. Leave it out to read the whole Note, or its outline if it "
                     + "is long.", required = false)
