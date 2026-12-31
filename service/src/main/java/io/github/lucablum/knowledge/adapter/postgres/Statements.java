@@ -18,7 +18,7 @@ record Statements(
         String nearest,
         String matching,
         String topics,
-        String sourceNotes,
+        String notes,
         String linksOfEveryNote,
         String noteText,
         String fingerprint,
@@ -79,9 +79,9 @@ record Statements(
             GROUP BY topic
             ORDER BY topic""";
 
-    private static final String SOURCE_NOTES_TEMPLATE = """
-            SELECT path, title, published, imported, author FROM {note}
-            WHERE kind = 'source' AND topic = ?
+    private static final String NOTES_TEMPLATE = """
+            SELECT path, kind, title, published, imported, author FROM {note}
+            WHERE topic = ? AND (?::text IS NULL OR kind = ?)
             ORDER BY lower(title), path""";
 
     /** Every Note, joined with its Links if it has any. */
@@ -130,7 +130,7 @@ record Statements(
                 inSchema(NEAREST_TEMPLATE, schema),
                 inSchema(MATCHING_TEMPLATE, schema),
                 inSchema(TOPICS_TEMPLATE, schema),
-                inSchema(SOURCE_NOTES_TEMPLATE, schema),
+                inSchema(NOTES_TEMPLATE, schema),
                 inSchema(LINKS_OF_EVERY_NOTE_TEMPLATE, schema),
                 inSchema(NOTE_TEXT_TEMPLATE, schema),
                 inSchema(FINGERPRINT_TEMPLATE, schema),

@@ -42,7 +42,7 @@ class McpEndpointTest {
         TestClients.connectWith(token)
                 .when()
                 .toolsList(page -> assertThat(page.tools()).extracting(McpAssured.ToolInfo::name)
-                        .containsExactlyInAnyOrder("search", "read_note", "related", "list_sources", "list_topics"))
+                        .containsExactlyInAnyOrder("search", "read_note", "related", "list_notes", "list_topics"))
                 .thenAssertResults();
     }
 
